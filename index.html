@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VetLux Ultra Premium - Katta</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg,#0F0C29,#302B63,#24243E);
+  color: white;
+  transition: background 0.5s, color 0.5s;
+  overflow-x: hidden;
+}
+body.light {
+  background: linear-gradient(135deg,#F0F4F8,#E0E7FF,#F9FAFB);
+  color: #1f2937;
+}
+.cursor {
+  width: 25px;
+  height: 25px;
+  border-radius: 50%;
+  position: fixed;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  background: rgba(255,255,255,0.6);
+  mix-blend-mode: difference;
+  transition: transform 0.1s ease, width 0.2s ease, height 0.2s ease;
+  z-index: 10000;
+}
+.trail {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: rgba(139,92,246,0.7);
+  pointer-events: none;
+  mix-blend-mode: screen;
+  animation: fade 0.8s forwards;
+}
+@keyframes fade {
+  0% {opacity:1;}
+  100% {opacity:0; transform:scale(0);}
+}
+.neon-btn {
+  position: relative;
+  padding: 1rem 2.5rem;
+  border-radius: 15px;
+  border: 2px solid #8B5CF6;
+  color: #8B5CF6;
+  font-weight: bold;
+  overflow: hidden;
+  z-index: 1;
+  font-size:1.25rem;
+  transition: all 0.3s ease;
+}
+.neon-btn::before {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(139,92,246,0.4), transparent 60%);
+  transform: rotate(45deg);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.neon-btn:hover::before {opacity:1;}
+.neon-btn:hover {
+  color: #fff;
+  background: #8B5CF6;
+  box-shadow: 0 0 25px #8B5CF6, 0 0 50px #EC4899;
+  transform: scale(1.1);
+}
+.particle {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background: #FBBF24;
+  border-radius: 50%;
+  pointer-events: none;
+  animation: rise 0.8s ease-out forwards;
+}
+@keyframes rise {
+  0% {transform: translate(0,0) scale(1); opacity:1;}
+  100% {transform: translate(var(--x), -80px) scale(0.5); opacity:0;}
+}
+.fade-in {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 1s ease-out;
+}
+.fade-in.show {
+  opacity:1;
+  transform: translateY(0px);
+}
+.card {
+  min-width: 260px;
+  max-width: 350px;
+  background: rgba(255,255,255,0.08);
+  border-radius: 1.25rem;
+  padding: 1.5rem;
+  text-align: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.card:hover {
+  transform: scale(1.08);
+  box-shadow: 0 0 25px rgba(255,255,255,0.3);
+}
+body.light .card {
+  background: rgba(243,244,246,0.6);
+  color:#1f2937;
+}
+.accordion-header {
+  cursor: pointer;
+  padding:1.25rem;
+  background: rgba(255,255,255,0.12);
+  margin-bottom:0.5rem;
+  border-radius:0.5rem;
+  transition: 0.3s;
+  font-size:1.1rem;
+}
+.accordion-header:hover {background: rgba(139,92,246,0.3);}
+.accordion-content {
+  max-height:0;
+  overflow:hidden;
+  transition:max-height 0.5s ease,padding 0.3s ease;
+  font-size:1rem;
+}
+.accordion-content.show {
+  max-height:500px;
+  padding:1rem;
+}
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+
+<!-- NAVBAR -->
+<nav class="fixed top-0 w-full bg-white/20 backdrop-blur-md p-6 flex justify-between items-center z-50 flex-wrap">
+  <div class="text-3xl font-bold text-indigo-600">VetLux Ultra</div>
+  <div class="flex gap-6 items-center flex-wrap mt-2 md:mt-0 text-lg">
+    <a href="#home" class="hover:text-indigo-700 font-semibold">Bosh sahifa</a>
+    <a href="#market" class="hover:text-indigo-700 font-semibold">Bozor</a>
+    <a href="#dashboard" class="hover:text-indigo-700 font-semibold">Dashboard</a>
+    <a href="#faq" class="hover:text-indigo-700 font-semibold">FAQ</a>
+    <a href="#pricing" class="hover:text-indigo-700 font-semibold">Obuna</a>
+    <button id="modeBtn" class="px-5 py-3 rounded-lg border border-indigo-600 text-indigo-600 hover:bg-indigo-600 hover:text-white transition text-lg">🌙/☀️</button>
+  </div>
+</nav>
+
+<!-- HOME -->
+<section id="home" class="h-screen flex flex-col justify-center items-center text-center px-4 md:px-0">
+  <h1 class="text-6xl md:text-8xl font-extrabold mb-6 drop-shadow-xl">VetLux Ultra Premium</h1>
+  <p class="text-2xl md:text-3xl mb-12 max-w-3xl">Dunyo bo‘yicha eng interaktiv, animatsiyali va futuristik veterinar platformasi.</p>
+  <button onclick="particleEffect(event)" class="neon-btn">Kashf et</button>
+</section>
+
+<!-- MARKET -->
+<section id="market" class="py-20 px-4 md:px-12 text-center">
+  <h2 class="text-5xl font-bold mb-16 fade-in">Hayvonlar Bozori</h2>
+  <div class="flex flex-wrap justify-center gap-10 fade-in">
+    <div class="card" onclick="expandCard(this)">
+      <img src="https://cdn-icons-png.flaticon.com/128/616/616408.png" class="mx-auto w-32 h-32 mb-5">
+      <h3 class="text-3xl font-bold mb-3">It - Max</h3>
+      <p class="text-lg mb-2">Yoshi: 2 yil | Narxi: $300</p>
+      <p class="hidden extra-info">Rang: Jigarrang | Ovqatlanish: 2 martaba | Sog‘liq: Zo‘r</p>
+      <button onclick="particleEffect(event)" class="neon-btn mt-3">Sotib olish</button>
+    </div>
+    <div class="card" onclick="expandCard(this)">
+      <img src="https://cdn-icons-png.flaticon.com/128/220/220991.png" class="mx-auto w-32 h-32 mb-5">
+      <h3 class="text-3xl font-bold mb-3">Mushuk - Bella</h3>
+      <p class="text-lg mb-2">Yoshi: 1 yil | Narxi: $200</p>
+      <p class="hidden extra-info">Rang: Oq-Qora | Ovqatlanish: 1 martaba | Sog‘liq: Zo‘r</p>
+      <button onclick="particleEffect(event)" class="neon-btn mt-3">Sotib olish</button>
+    </div>
+    <div class="card" onclick="expandCard(this)">
+      <img src="https://cdn-icons-png.flaticon.com/128/1998/1998645.png" class="mx-auto w-32 h-32 mb-5">
+      <h3 class="text-3xl font-bold mb-3">Quyon - Snowy</h3>
+      <p class="text-lg mb-2">Yoshi: 6 oy | Narxi: $100</p>
+      <p class="hidden extra-info">Rang: Oq | Ovqatlanish: 3 martaba | Sog‘liq: Zo‘r</p>
+      <button onclick="particleEffect(event)" class="neon-btn mt-3">Sotib olish</button>
+    </div>
+  </div>
+</section>
+
+<!-- DASHBOARD -->
+<section id="dashboard" class="py-20 px-4 md:px-12 text-center">
+  <h2 class="text-5xl font-bold mb-16 fade-in">Live Dashboard</h2>
+  <div class="flex flex-wrap justify-center gap-10 fade-in">
+    <div class="card">
+      <h3 class="text-2xl font-bold mb-3">It - Max</h3>
+      <p class="text-lg mb-1">Sog‘liq: 95%</p>
+      <p class="text-lg mb-1">Ovqat: 2 martaba</p>
+      <p class="text-lg mb-1">Ball: 120</p>
+    </div>
+    <div class="card">
+      <h3 class="text-2xl font-bold mb-3">Mushuk - Bella</h3>
+      <p class="text-lg mb-1">Sog‘liq: 90%</p>
+      <p class="text-lg mb-1">Ovqat: 1 martaba</p>
+      <p class="text-lg mb-1">Ball: 80</p>
+    </div>
+    <div class="card">
+      <h3 class="text-2xl font-bold mb-3">Quyon - Snowy</h3>
+      <p class="text-lg mb-1">Sog‘liq: 85%</p>
+      <p class="text-lg mb-1">Ovqat: 3 martaba</p>
+      <p class="text-lg mb-1">Ball: 100</p>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" class="py-20 px-4 md:px-12 text-center">
+  <h2 class="text-5xl font-bold mb-16 fade-in">FAQ</h2>
+  <div class="max-w-4xl mx-auto text-left fade-in text-lg">
+    <div class="accordion-header">Qanday qilib hayvon sotib olish mumkin?</div>
+    <div class="accordion-content">Marketplace dan tanlab "Sotib olish" tugmasini bosing va to‘lovni amalga oshiring.</div>
+    <div class="accordion-header">Vet bilan qanday bog‘lanish mumkin?</div>
+    <div class="accordion-content">Vet sectionidagi tugma orqali onlayn chat yoki video qo‘ng‘iroq qilishingiz mumkin.</div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing" class="py-20 px-4 md:px-12 text-center">
+  <h2 class="text-5xl font-bold mb-16 fade-in">Premium Obuna</h2>
+  <div class="flex flex-wrap justify-center gap-10 fade-in">
+    <div class="card">
+      <h3 class="text-3xl font-bold mb-3">Basic</h3>
+      <p class="text-lg mb-5">$9/oy | Asosiy xizmatlar</p>
+      <button onclick="particleEffect(event)" class="neon-btn mt-3">Obuna bo‘lish</button>
+    </div>
+    <div class="card">
+      <h3 class="text-3xl font-bold mb-3">Pro</h3>
+      <p class="text-lg mb-5">$19/oy | Barcha xizmatlar</p>
+      <button onclick="particleEffect(event)" class="neon-btn mt-3">Obuna bo‘lish</button>
+    </div>
+    <div class="card">
+      <h3 class="text-3xl font-bold mb-3">Elite</h3>
+      <p class="text-lg mb-5">$29/oy | Premium + VIP xizmatlar</p>
+      <button onclick="particleEffect(event)" class="neon-btn mt-3">Obuna bo‘lish</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="relative h-40 flex justify-center items-center bg-gradient-to-r from-purple-800 via-pink-700 to-indigo-900 px-4 md:px-12 text-lg">
+  <p class="text-center">© 2025 VetLux Ultra Premium — Dunyo bo‘yicha eng interaktiv platforma</p>
+</footer>
+
+<script>
+// Cursor effect
+const cursor=document.getElementById('cursor');
+document.addEventListener('mousemove', e=>{
+  cursor.style.left=e.clientX+'px';
+  cursor.style.top=e.clientY+'px';
+  const trail=document.createElement('div');
+  trail.classList.add('trail');
+  trail.style.left=e.clientX+'px';
+  trail.style.top=e.clientY+'px';
+  document.body.appendChild(trail);
+  setTimeout(()=>trail.remove(),800);
+});
+
+// Particle on click
+function particleEffect(e){
+  for(let i=0;i<15;i++){
+    const p=document.createElement('div');
+    p.classList.add('particle');
+    const x=(Math.random()-0.5)*80+'px';
+    p.style.setProperty('--x',x);
+    p.style.left=e.clientX+'px';
+    p.style.top=e.clientY+'px';
+    document.body.appendChild(p);
+    setTimeout(()=>p.remove(),800);
+  }
+}
+
+// Fade in on scroll
+const fadeElements=document.querySelectorAll('.fade-in');
+window.addEventListener('scroll',()=>{
+  fadeElements.forEach(el=>{
+    const top=el.getBoundingClientRect().top;
+    if(top<window.innerHeight-100) el.classList.add('show');
+  });
+});
+
+// Dark/Light mode
+document.getElementById('modeBtn').addEventListener('click', ()=>{
+  document.body.classList.toggle('light');
+});
+
+// Accordion FAQ
+const accHeaders=document.querySelectorAll('.accordion-header');
+accHeaders.forEach(header=>{
+  header.addEventListener('click',()=>{
+    const content=header.nextElementSibling;
+    content.classList.toggle('show');
+  });
+});
+
+// Expand cards extra info
+function expandCard(card){
+  const info=card.querySelector('.extra-info');
+  if(info.style.display==='block'){info.style.display='none';}
+  else{info.style.display='block';}
+}
+</script>
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
